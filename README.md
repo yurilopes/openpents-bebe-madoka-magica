@@ -4,6 +4,20 @@ A fan-made animated **Bebe (Madoka Magica)** pet package for [OpenPets](https://
 
 This repository contains the final pet package, source PNG frames, and scripts to rebuild the sprite atlas from the source frames.
 
+## Animation Samples
+
+| Idle | Waving | Jumping |
+| --- | --- | --- |
+| ![Idle animation](dist/qa/gifs/idle.gif) | ![Waving animation](dist/qa/gifs/waving.gif) | ![Jumping animation](dist/qa/gifs/jumping.gif) |
+
+| Running Right | Waiting | Review |
+| --- | --- | --- |
+| ![Running right animation](dist/qa/gifs/running-right.gif) | ![Waiting animation](dist/qa/gifs/waiting.gif) | ![Review animation](dist/qa/gifs/review.gif) |
+
+## Full Sprite Sheet Preview
+
+![Bebe pet contact sheet](contact-sheet.png)
+
 ## Preview
 
 Open the generated inspector locally after building:
@@ -104,5 +118,3 @@ This is an unofficial fan-made pet inspired by Bebe from *Puella Magi Madoka Mag
 Sprite credits: **OHMSBY**.
 
 Source: https://sites.google.com/view/ohmsby-mugen/characters
-
-Only publish this pet publicly if you have the rights or permissions required for your intended use and platform.
