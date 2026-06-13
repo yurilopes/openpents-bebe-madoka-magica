@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pet Inspector</title>
+  <style>
+    :root { color-scheme: light dark; font-family: Arial, sans-serif; }
+    body { margin: 0; background: #171717; color: #f4f4f4; }
+    header { padding: 16px 20px; border-bottom: 1px solid #333; }
+    main { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: 20px; padding: 20px; }
+    button, select, input { font: inherit; }
+    button { border: 1px solid #555; background: #242424; color: #f4f4f4; padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+    button.active { background: #0f766e; border-color: #14b8a6; }
+    .panel { border: 1px solid #333; border-radius: 8px; padding: 14px; background: #202020; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .previewWrap { display: grid; place-items: center; min-height: 360px; }
+    .preview { width: 384px; height: 416px; image-rendering: pixelated; object-fit: contain; border: 1px solid #444; }
+    .checker { background-color: #ddd; background-image: linear-gradient(45deg,#bbb 25%,transparent 25%),linear-gradient(-45deg,#bbb 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#bbb 75%),linear-gradient(-45deg,transparent 75%,#bbb 75%); background-size: 24px 24px; background-position: 0 0,0 12px,12px -12px,-12px 0; }
+    .light { background: #f2f2f2; }
+    .dark { background: #111; }
+    .stateButtons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .meta, .warnings { font-size: 13px; color: #d6d6d6; line-height: 1.45; }
+    .warnings li { margin-bottom: 6px; }
+    .sheet { max-width: 100%; height: auto; border: 1px solid #444; background: #fff; }
+    a { color: #67e8f9; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } .preview { width: 288px; height: 312px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pet Inspector</h1>
+    <div class="meta">Review normalized frames, GIFs, atlas, and contact sheet before installing the pet.</div>
+  </header>
+  <main>
+    <section class="panel">
+      <label for="stateSelect">Animation</label>
+      <select id="stateSelect"></select>
+      <div class="stateButtons" id="stateButtons"></div>
+      <hr>
+      <div class="controls">
+        <button id="playPause">Pause</button>
+        <button id="prevFrame">Prev</button>
+        <button id="nextFrame">Next</button>
+      </div>
+      <p class="meta">Frame <span id="frameNow">1</span> / <span id="frameTotal">1</span></p>
+      <label for="speed">Speed multiplier: <span id="speedValue">1.00x</span></label>
+      <input id="speed" type="range" min="0.25" max="3" step="0.05" value="1">
+      <label for="timingMode">Timing</label>
+      <select id="timingMode">
+        <option value="uniform" selected>Uniform preview</option>
+        <option value="contract">Contract timing</option>
+      </select>
+      <p>Background</p>
+      <div class="controls">
+        <button data-bg="checker" class="bgBtn active">Checker</button>
+        <button data-bg="light" class="bgBtn">Light</button>
+        <button data-bg="dark" class="bgBtn">Dark</button>
+      </div>
+      <hr>
+      <div class="meta">
+        <div><a id="gifLink" href="#">Open GIF</a></div>
+        <div><a id="contractGifLink" href="#">Open contract GIF</a></div>
+        <div><a href="../spritesheet.png">Open spritesheet PNG</a></div>
+        <div><a href="../spritesheet.webp">Open spritesheet WebP</a></div>
+        <div><a href="contact-sheet.png">Open contact sheet</a></div>
+        <div><a href="analysis.json">Open analysis JSON</a></div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="previewWrap">
+        <img id="preview" class="preview checker" alt="Animation preview">
+      </div>
+      <h2>Warnings</h2>
+      <ul id="warnings" class="warnings"></ul>
+      <h2>Contact Sheet</h2>
+      <img class="sheet" src="contact-sheet.png" alt="Contact sheet">
+    </section>
+  </main>
+  <script>
+    const STATES = [{"name": "idle", "frames": ["../normalized/idle/00.png", "../normalized/idle/01.png", "../normalized/idle/02.png", "../normalized/idle/03.png", "../normalized/idle/04.png", "../normalized/idle/05.png"], "gif": "gifs/idle.gif", "contractGif": "gifs-contract/idle.gif", "durations": [280, 110, 110, 140, 140, 320], "uniformDuration": 140}, {"name": "running-right", "frames": ["../normalized/running-right/00.png", "../normalized/running-right/01.png", "../normalized/running-right/02.png", "../normalized/running-right/03.png", "../normalized/running-right/04.png", "../normalized/running-right/05.png", "../normalized/running-right/06.png", "../normalized/running-right/07.png"], "gif": "gifs/running-right.gif", "contractGif": "gifs-contract/running-right.gif", "durations": [120, 120, 120, 120, 120, 120, 120, 220], "uniformDuration": 140}, {"name": "running-left", "frames": ["../normalized/running-left/00.png", "../normalized/running-left/01.png", "../normalized/running-left/02.png", "../normalized/running-left/03.png", "../normalized/running-left/04.png", "../normalized/running-left/05.png", "../normalized/running-left/06.png", "../normalized/running-left/07.png"], "gif": "gifs/running-left.gif", "contractGif": "gifs-contract/running-left.gif", "durations": [120, 120, 120, 120, 120, 120, 120, 220], "uniformDuration": 140}, {"name": "waving", "frames": ["../normalized/waving/00.png", "../normalized/waving/01.png", "../normalized/waving/02.png", "../normalized/waving/03.png"], "gif": "gifs/waving.gif", "contractGif": "gifs-contract/waving.gif", "durations": [140, 140, 140, 280], "uniformDuration": 140}, {"name": "jumping", "frames": ["../normalized/jumping/00.png", "../normalized/jumping/01.png", "../normalized/jumping/02.png", "../normalized/jumping/03.png", "../normalized/jumping/04.png"], "gif": "gifs/jumping.gif", "contractGif": "gifs-contract/jumping.gif", "durations": [140, 140, 140, 140, 280], "uniformDuration": 140}, {"name": "failed", "frames": ["../normalized/failed/00.png", "../normalized/failed/01.png", "../normalized/failed/02.png", "../normalized/failed/03.png", "../normalized/failed/04.png", "../normalized/failed/05.png", "../normalized/failed/06.png", "../normalized/failed/07.png"], "gif": "gifs/failed.gif", "contractGif": "gifs-contract/failed.gif", "durations": [140, 140, 140, 140, 140, 140, 140, 240], "uniformDuration": 140}, {"name": "waiting", "frames": ["../normalized/waiting/00.png", "../normalized/waiting/01.png", "../normalized/waiting/02.png", "../normalized/waiting/03.png", "../normalized/waiting/04.png", "../normalized/waiting/05.png"], "gif": "gifs/waiting.gif", "contractGif": "gifs-contract/waiting.gif", "durations": [150, 150, 150, 150, 150, 260], "uniformDuration": 140}, {"name": "running", "frames": ["../normalized/running/00.png", "../normalized/running/01.png", "../normalized/running/02.png", "../normalized/running/03.png", "../normalized/running/04.png", "../normalized/running/05.png"], "gif": "gifs/running.gif", "contractGif": "gifs-contract/running.gif", "durations": [120, 120, 120, 120, 120, 220], "uniformDuration": 140}, {"name": "review", "frames": ["../normalized/review/00.png", "../normalized/review/01.png", "../normalized/review/02.png", "../normalized/review/03.png", "../normalized/review/04.png", "../normalized/review/05.png"], "gif": "gifs/review.gif", "contractGif": "gifs-contract/review.gif", "durations": [150, 150, 150, 150, 150, 280], "uniformDuration": 140}];
+    const WARNING_ROWS = [{"state": "idle", "frame": 0, "source": "C:\\Users\\Yuri\\Documents\\tmp\\idle\\00.png", "source_size": [62, 116], "bbox": [0, 0, 62, 116], "bbox_size": [62, 116], "scale": 1.62, "base_scale": 1.62, "output_size": [100, 188], "position": [46, 10], "warnings": ["upscale above 1.6x"]}, {"state": "idle", "frame": 1, "source": "C:\\Users\\Yuri\\Documents\\tmp\\idle\\01.png", "source_size": [67, 115], "bbox": [0, 0, 67, 115], "bbox_size": [67, 115], "scale": 1.62, "base_scale": 1.62, "output_size": [109, 186], "position": [42, 12], "warnings": ["upscale above 1.6x"]}, {"state": "idle", "frame": 2, "source": "C:\\Users\\Yuri\\Documents\\tmp\\idle\\02.png", "source_size": [71, 114], "bbox": [0, 0, 71, 114], "bbox_size": [71, 114], "scale": 1.62, "base_scale": 1.62, "output_size": [115, 185], "position": [38, 13], "warnings": ["upscale above 1.6x"]}, {"state": "idle", "frame": 3, "source": "C:\\Users\\Yuri\\Documents\\tmp\\idle\\03.png", "source_size": [79, 114], "bbox": [0, 0, 79, 114], "bbox_size": [79, 114], "scale": 1.62, "base_scale": 1.62, "output_size": [128, 185], "position": [32, 13], "warnings": ["upscale above 1.6x"]}, {"state": "idle", "frame": 4, "source": "C:\\Users\\Yuri\\Documents\\tmp\\idle\\04.png", "source_size": [71, 114], "bbox": [0, 0, 71, 114], "bbox_size": [71, 114], "scale": 1.62, "base_scale": 1.62, "output_size": [115, 185], "position": [38, 13], "warnings": ["upscale above 1.6x"]}, {"state": "idle", "frame": 5, "source": "C:\\Users\\Yuri\\Documents\\tmp\\idle\\05.png", "source_size": [67, 115], "bbox": [0, 0, 67, 115], "bbox_size": [67, 115], "scale": 1.62, "base_scale": 1.62, "output_size": [109, 186], "position": [42, 12], "warnings": ["upscale above 1.6x"]}, {"state": "running-right", "frame": 0, "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-right\\00.png", "source_size": [98, 76], "bbox": [0, 0, 98, 76], "bbox_size": [98, 76], "scale": 1.75, "base_scale": 1.75, "output_size": [172, 133], "position": [10, 65], "warnings": ["upscale above 1.6x"]}, {"state": "running-right", "frame": 1, "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-right\\01.png", "source_size": [93, 78], "bbox": [0, 0, 93, 78], "bbox_size": [93, 78], "scale": 1.75, "base_scale": 1.75, "output_size": [163, 136], "position": [14, 62], "warnings": ["upscale above 1.6x"]}, {"state": "running-right", "frame": 2, "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-right\\02.png", "source_size": [94, 74], "bbox": [0, 0, 94, 74], "bbox_size": [94, 74], "scale": 1.75, "base_scale": 1.75, "output_size": [164, 130], "position": [14, 68], "warnings": ["upscale above 1.6x"]}, {"state": "running-right", "frame": 3, "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-right\\03.png", "source_size": [96, 74], "bbox": [0, 0, 96, 74], "bbox_size": [96, 74], "scale": 1.75, "base_scale": 1.75, "output_size": [168, 130], "position": [12, 68], "warnings": ["upscale above 1.6x"]}, {"state": "running-right", "frame": 4, "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-right\\04.png", "source_size": [98, 74], "bbox": [0, 0, 98, 74], "bbox_size": [98, 74], "scale": 1.75, "base_scale": 1.75, "output_size": [172, 130], "position": [10, 68], "warnings": ["upscale above 1.6x"]}, {"state": "running-right", "frame": 5, "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-right\\05.png", "source_size": [96, 74], "bbox": [0, 0, 96, 74], "bbox_size": [96, 74], "scale": 1.75, "base_scale": 1.75, "output_size": [168, 130], "position": [12, 68], "warnings": ["upscale above 1.6x"]}, {"state": "running-right", "frame": 6, "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-right\\06.png", "source_size": [94, 74], "bbox": [0, 0, 94, 74], "bbox_size": [94, 74], "scale": 1.75, "base_scale": 1.75, "output_size": [164, 130], "position": [14, 68], "warnings": ["upscale above 1.6x"]}, {"state": "running-right", "frame": 7, "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-right\\07.png", "source_size": [93, 78], "bbox": [0, 0, 93, 78], "bbox_size": [93, 78], "scale": 1.75, "base_scale": 1.75, "output_size": [163, 136], "position": [14, 62], "warnings": ["upscale above 1.6x"]}, {"state": "running-left", "frame": 0, "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-left\\00.png", "source_size": [98, 76], "bbox": [0, 0, 98, 76], "bbox_size": [98, 76], "scale": 1.75, "base_scale": 1.75, "output_size": [172, 133], "position": [10, 65], "warnings": ["upscale above 1.6x"]}, {"state": "running-left", "frame": 1, "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-left\\01.png", "source_size": [93, 78], "bbox": [0, 0, 93, 78], "bbox_size": [93, 78], "scale": 1.75, "base_scale": 1.75, "output_size": [163, 136], "position": [14, 62], "warnings": ["upscale above 1.6x"]}, {"state": "running-left", "frame": 2, "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-left\\02.png", "source_size": [94, 74], "bbox": [0, 0, 94, 74], "bbox_size": [94, 74], "scale": 1.75, "base_scale": 1.75, "output_size": [164, 130], "position": [14, 68], "warnings": ["upscale above 1.6x"]}, {"state": "running-left", "frame": 3, "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-left\\03.png", "source_size": [96, 74], "bbox": [0, 0, 96, 74], "bbox_size": [96, 74], "scale": 1.75, "base_scale": 1.75, "output_size": [168, 130], "position": [12, 68], "warnings": ["upscale above 1.6x"]}, {"state": "running-left", "frame": 4, "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-left\\04.png", "source_size": [98, 74], "bbox": [0, 0, 98, 74], "bbox_size": [98, 74], "scale": 1.75, "base_scale": 1.75, "output_size": [172, 130], "position": [10, 68], "warnings": ["upscale above 1.6x"]}, {"state": "running-left", "frame": 5, "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-left\\05.png", "source_size": [96, 74], "bbox": [0, 0, 96, 74], "bbox_size": [96, 74], "scale": 1.75, "base_scale": 1.75, "output_size": [168, 130], "position": [12, 68], "warnings": ["upscale above 1.6x"]}, {"state": "running-left", "frame": 6, "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-left\\06.png", "source_size": [94, 74], "bbox": [0, 0, 94, 74], "bbox_size": [94, 74], "scale": 1.75, "base_scale": 1.75, "output_size": [164, 130], "position": [14, 68], "warnings": ["upscale above 1.6x"]}, {"state": "running-left", "frame": 7, "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-left\\07.png", "source_size": [93, 78], "bbox": [0, 0, 93, 78], "bbox_size": [93, 78], "scale": 1.75, "base_scale": 1.75, "output_size": [163, 136], "position": [14, 62], "warnings": ["upscale above 1.6x"]}, {"state": "waiting", "frame": 2, "source": "C:\\Users\\Yuri\\Documents\\tmp\\waiting\\02.png", "source_size": [243, 166], "bbox": [0, 0, 243, 166], "bbox_size": [243, 166], "scale": 0.7078, "base_scale": 0.8269, "output_size": [172, 117], "position": [10, 81], "warnings": ["scale reduced to fit large pose"]}, {"state": "waiting", "frame": 3, "source": "C:\\Users\\Yuri\\Documents\\tmp\\waiting\\03.png", "source_size": [268, 184], "bbox": [0, 0, 268, 184], "bbox_size": [268, 184], "scale": 0.6418, "base_scale": 0.8269, "output_size": [172, 118], "position": [10, 80], "warnings": ["scale reduced to fit large pose"]}, {"state": "waiting", "frame": 4, "source": "C:\\Users\\Yuri\\Documents\\tmp\\waiting\\04.png", "source_size": [227, 142], "bbox": [0, 0, 227, 142], "bbox_size": [227, 142], "scale": 0.7577, "base_scale": 0.8269, "output_size": [172, 108], "position": [10, 90], "warnings": ["scale reduced to fit large pose"]}];
+    const select = document.getElementById('stateSelect');
+    const buttons = document.getElementById('stateButtons');
+    const preview = document.getElementById('preview');
+    const frameNow = document.getElementById('frameNow');
+    const frameTotal = document.getElementById('frameTotal');
+    const playPause = document.getElementById('playPause');
+    const speed = document.getElementById('speed');
+    const speedValue = document.getElementById('speedValue');
+    const timingMode = document.getElementById('timingMode');
+    const gifLink = document.getElementById('gifLink');
+    const contractGifLink = document.getElementById('contractGifLink');
+    const warnings = document.getElementById('warnings');
+    let stateIndex = 0;
+    let frameIndex = 0;
+    let playing = true;
+    let timer = null;
+
+    function state() { return STATES[stateIndex]; }
+    function schedule() {
+      clearTimeout(timer);
+      if (!playing) return;
+      const durations = timingMode.value === 'uniform'
+        ? state().frames.map(() => state().uniformDuration)
+        : state().durations;
+      const delay = durations[frameIndex] / Number(speed.value);
+      timer = setTimeout(() => {
+        frameIndex = (frameIndex + 1) % state().frames.length;
+        render();
+        schedule();
+      }, delay);
+    }
+    function render() {
+      const current = state();
+      preview.src = current.frames[frameIndex];
+      frameNow.textContent = String(frameIndex + 1);
+      frameTotal.textContent = String(current.frames.length);
+      gifLink.href = current.gif;
+      contractGifLink.href = current.contractGif;
+      [...buttons.children].forEach((button, index) => button.classList.toggle('active', index === stateIndex));
+      select.value = current.name;
+      warnings.innerHTML = '';
+      const rows = WARNING_ROWS.filter(row => row.state === current.name);
+      if (!rows.length) {
+        const li = document.createElement('li');
+        li.textContent = 'No warnings for this animation.';
+        warnings.appendChild(li);
+      } else {
+        for (const row of rows) {
+          const li = document.createElement('li');
+          li.textContent = `${row.state}/${String(row.frame).padStart(2, '0')}: ${row.warnings.join(', ')}. Scale ${row.scale}, output ${row.output_size[0]}x${row.output_size[1]} at ${row.position[0]},${row.position[1]}.`;
+          warnings.appendChild(li);
+        }
+      }
+    }
+    function choose(index) {
+      stateIndex = index;
+      frameIndex = 0;
+      render();
+      schedule();
+    }
+    STATES.forEach((item, index) => {
+      const option = document.createElement('option');
+      option.value = item.name;
+      option.textContent = item.name;
+      select.appendChild(option);
+      const button = document.createElement('button');
+      button.textContent = item.name;
+      button.addEventListener('click', () => choose(index));
+      buttons.appendChild(button);
+      for (const src of item.frames) {
+        const img = new Image();
+        img.src = src;
+      }
+    });
+    select.addEventListener('change', () => choose(STATES.findIndex(item => item.name === select.value)));
+    playPause.addEventListener('click', () => {
+      playing = !playing;
+      playPause.textContent = playing ? 'Pause' : 'Play';
+      schedule();
+    });
+    document.getElementById('prevFrame').addEventListener('click', () => {
+      playing = false;
+      playPause.textContent = 'Play';
+      frameIndex = (frameIndex - 1 + state().frames.length) % state().frames.length;
+      render();
+      schedule();
+    });
+    document.getElementById('nextFrame').addEventListener('click', () => {
+      playing = false;
+      playPause.textContent = 'Play';
+      frameIndex = (frameIndex + 1) % state().frames.length;
+      render();
+      schedule();
+    });
+    speed.addEventListener('input', () => {
+      speedValue.textContent = `${Number(speed.value).toFixed(2)}x`;
+      schedule();
+    });
+    timingMode.addEventListener('change', () => schedule());
+    document.querySelectorAll('.bgBtn').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.bgBtn').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        preview.className = `preview ${button.dataset.bg}`;
+      });
+    });
+    choose(0);
+  </script>
+</body>
+</html>

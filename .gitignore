@@ -1,0 +1,16 @@
+# Generated caches
+__pycache__/
+*.pyc
+
+# Local tooling
+.opencode/
+.playwright-mcp/
+
+# Temporary build folders
+dist.__building__/
+dist.__previous__/
+*.backup-*/
+
+# OS files
+Thumbs.db
+.DS_Store

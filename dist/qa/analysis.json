@@ -1,0 +1,2026 @@
+{
+  "ok": true,
+  "source": "C:\\Users\\Yuri\\Documents\\tmp",
+  "output": "C:\\Users\\Yuri\\Documents\\tmp\\dist",
+  "cell": [
+    192,
+    208
+  ],
+  "atlas": [
+    1536,
+    1872
+  ],
+  "states": [
+    {
+      "name": "idle",
+      "row": 0,
+      "frames": 6,
+      "durations_ms": [
+        280,
+        110,
+        110,
+        140,
+        140,
+        320
+      ]
+    },
+    {
+      "name": "running-right",
+      "row": 1,
+      "frames": 8,
+      "durations_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        220
+      ]
+    },
+    {
+      "name": "running-left",
+      "row": 2,
+      "frames": 8,
+      "durations_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        220
+      ]
+    },
+    {
+      "name": "waving",
+      "row": 3,
+      "frames": 4,
+      "durations_ms": [
+        140,
+        140,
+        140,
+        280
+      ]
+    },
+    {
+      "name": "jumping",
+      "row": 4,
+      "frames": 5,
+      "durations_ms": [
+        140,
+        140,
+        140,
+        140,
+        280
+      ]
+    },
+    {
+      "name": "failed",
+      "row": 5,
+      "frames": 8,
+      "durations_ms": [
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        240
+      ]
+    },
+    {
+      "name": "waiting",
+      "row": 6,
+      "frames": 6,
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        260
+      ]
+    },
+    {
+      "name": "running",
+      "row": 7,
+      "frames": 6,
+      "durations_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        220
+      ]
+    },
+    {
+      "name": "review",
+      "row": 8,
+      "frames": 6,
+      "durations_ms": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        280
+      ]
+    }
+  ],
+  "state_summaries": [
+    {
+      "state": "idle",
+      "policy": {
+        "mode": "common",
+        "anchor": "ground",
+        "margin_x": 10,
+        "margin_top": 10,
+        "margin_bottom": 10,
+        "max_upscale": 1.62,
+        "target_h": 176
+      },
+      "base_scale": 1.62,
+      "max_scale_delta": 0.0
+    },
+    {
+      "state": "running-right",
+      "policy": {
+        "mode": "common",
+        "anchor": "ground",
+        "margin_x": 10,
+        "margin_top": 10,
+        "margin_bottom": 10,
+        "max_upscale": 1.75,
+        "target_h": 140
+      },
+      "base_scale": 1.75,
+      "max_scale_delta": 0.0
+    },
+    {
+      "state": "running-left",
+      "policy": {
+        "mode": "common",
+        "anchor": "ground",
+        "margin_x": 10,
+        "margin_top": 10,
+        "margin_bottom": 10,
+        "max_upscale": 1.75,
+        "target_h": 140
+      },
+      "base_scale": 1.75,
+      "max_scale_delta": 0.0
+    },
+    {
+      "state": "waving",
+      "policy": {
+        "mode": "common",
+        "anchor": "ground",
+        "margin_x": 10,
+        "margin_top": 10,
+        "margin_bottom": 10,
+        "max_upscale": 1.48,
+        "target_h": 146
+      },
+      "base_scale": 1.48,
+      "max_scale_delta": 0.0
+    },
+    {
+      "state": "jumping",
+      "policy": {
+        "mode": "common",
+        "anchor": "jump",
+        "margin_x": 10,
+        "margin_top": 10,
+        "margin_bottom": 10,
+        "max_upscale": 1.58,
+        "target_h": 160
+      },
+      "base_scale": 1.58,
+      "max_scale_delta": 0.0
+    },
+    {
+      "state": "failed",
+      "policy": {
+        "mode": "adaptive",
+        "anchor": "ground",
+        "margin_x": 10,
+        "margin_top": 10,
+        "margin_bottom": 10,
+        "max_upscale": 1.45,
+        "target_h": 154
+      },
+      "base_scale": 1.45,
+      "max_scale_delta": 0.0
+    },
+    {
+      "state": "waiting",
+      "policy": {
+        "mode": "adaptive",
+        "anchor": "ground",
+        "margin_x": 10,
+        "margin_top": 10,
+        "margin_bottom": 10,
+        "max_upscale": 1.35,
+        "target_h": 150
+      },
+      "base_scale": 0.8269,
+      "max_scale_delta": 0.1851
+    },
+    {
+      "state": "running",
+      "policy": {
+        "mode": "common",
+        "anchor": "ground",
+        "margin_x": 10,
+        "margin_top": 10,
+        "margin_bottom": 10,
+        "max_upscale": 1.44,
+        "target_h": 132
+      },
+      "base_scale": 1.2113,
+      "max_scale_delta": 0.0
+    },
+    {
+      "state": "review",
+      "policy": {
+        "mode": "common",
+        "anchor": "ground",
+        "margin_x": 10,
+        "margin_top": 10,
+        "margin_bottom": 10,
+        "max_upscale": 1.62,
+        "target_h": 150
+      },
+      "base_scale": 1.1605,
+      "max_scale_delta": 0.0
+    }
+  ],
+  "frames": [
+    {
+      "state": "idle",
+      "frame": 0,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\idle\\00.png",
+      "source_size": [
+        62,
+        116
+      ],
+      "bbox": [
+        0,
+        0,
+        62,
+        116
+      ],
+      "bbox_size": [
+        62,
+        116
+      ],
+      "scale": 1.62,
+      "base_scale": 1.62,
+      "output_size": [
+        100,
+        188
+      ],
+      "position": [
+        46,
+        10
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "idle",
+      "frame": 1,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\idle\\01.png",
+      "source_size": [
+        67,
+        115
+      ],
+      "bbox": [
+        0,
+        0,
+        67,
+        115
+      ],
+      "bbox_size": [
+        67,
+        115
+      ],
+      "scale": 1.62,
+      "base_scale": 1.62,
+      "output_size": [
+        109,
+        186
+      ],
+      "position": [
+        42,
+        12
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "idle",
+      "frame": 2,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\idle\\02.png",
+      "source_size": [
+        71,
+        114
+      ],
+      "bbox": [
+        0,
+        0,
+        71,
+        114
+      ],
+      "bbox_size": [
+        71,
+        114
+      ],
+      "scale": 1.62,
+      "base_scale": 1.62,
+      "output_size": [
+        115,
+        185
+      ],
+      "position": [
+        38,
+        13
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "idle",
+      "frame": 3,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\idle\\03.png",
+      "source_size": [
+        79,
+        114
+      ],
+      "bbox": [
+        0,
+        0,
+        79,
+        114
+      ],
+      "bbox_size": [
+        79,
+        114
+      ],
+      "scale": 1.62,
+      "base_scale": 1.62,
+      "output_size": [
+        128,
+        185
+      ],
+      "position": [
+        32,
+        13
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "idle",
+      "frame": 4,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\idle\\04.png",
+      "source_size": [
+        71,
+        114
+      ],
+      "bbox": [
+        0,
+        0,
+        71,
+        114
+      ],
+      "bbox_size": [
+        71,
+        114
+      ],
+      "scale": 1.62,
+      "base_scale": 1.62,
+      "output_size": [
+        115,
+        185
+      ],
+      "position": [
+        38,
+        13
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "idle",
+      "frame": 5,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\idle\\05.png",
+      "source_size": [
+        67,
+        115
+      ],
+      "bbox": [
+        0,
+        0,
+        67,
+        115
+      ],
+      "bbox_size": [
+        67,
+        115
+      ],
+      "scale": 1.62,
+      "base_scale": 1.62,
+      "output_size": [
+        109,
+        186
+      ],
+      "position": [
+        42,
+        12
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "running-right",
+      "frame": 0,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-right\\00.png",
+      "source_size": [
+        98,
+        76
+      ],
+      "bbox": [
+        0,
+        0,
+        98,
+        76
+      ],
+      "bbox_size": [
+        98,
+        76
+      ],
+      "scale": 1.75,
+      "base_scale": 1.75,
+      "output_size": [
+        172,
+        133
+      ],
+      "position": [
+        10,
+        65
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "running-right",
+      "frame": 1,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-right\\01.png",
+      "source_size": [
+        93,
+        78
+      ],
+      "bbox": [
+        0,
+        0,
+        93,
+        78
+      ],
+      "bbox_size": [
+        93,
+        78
+      ],
+      "scale": 1.75,
+      "base_scale": 1.75,
+      "output_size": [
+        163,
+        136
+      ],
+      "position": [
+        14,
+        62
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "running-right",
+      "frame": 2,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-right\\02.png",
+      "source_size": [
+        94,
+        74
+      ],
+      "bbox": [
+        0,
+        0,
+        94,
+        74
+      ],
+      "bbox_size": [
+        94,
+        74
+      ],
+      "scale": 1.75,
+      "base_scale": 1.75,
+      "output_size": [
+        164,
+        130
+      ],
+      "position": [
+        14,
+        68
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "running-right",
+      "frame": 3,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-right\\03.png",
+      "source_size": [
+        96,
+        74
+      ],
+      "bbox": [
+        0,
+        0,
+        96,
+        74
+      ],
+      "bbox_size": [
+        96,
+        74
+      ],
+      "scale": 1.75,
+      "base_scale": 1.75,
+      "output_size": [
+        168,
+        130
+      ],
+      "position": [
+        12,
+        68
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "running-right",
+      "frame": 4,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-right\\04.png",
+      "source_size": [
+        98,
+        74
+      ],
+      "bbox": [
+        0,
+        0,
+        98,
+        74
+      ],
+      "bbox_size": [
+        98,
+        74
+      ],
+      "scale": 1.75,
+      "base_scale": 1.75,
+      "output_size": [
+        172,
+        130
+      ],
+      "position": [
+        10,
+        68
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "running-right",
+      "frame": 5,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-right\\05.png",
+      "source_size": [
+        96,
+        74
+      ],
+      "bbox": [
+        0,
+        0,
+        96,
+        74
+      ],
+      "bbox_size": [
+        96,
+        74
+      ],
+      "scale": 1.75,
+      "base_scale": 1.75,
+      "output_size": [
+        168,
+        130
+      ],
+      "position": [
+        12,
+        68
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "running-right",
+      "frame": 6,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-right\\06.png",
+      "source_size": [
+        94,
+        74
+      ],
+      "bbox": [
+        0,
+        0,
+        94,
+        74
+      ],
+      "bbox_size": [
+        94,
+        74
+      ],
+      "scale": 1.75,
+      "base_scale": 1.75,
+      "output_size": [
+        164,
+        130
+      ],
+      "position": [
+        14,
+        68
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "running-right",
+      "frame": 7,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-right\\07.png",
+      "source_size": [
+        93,
+        78
+      ],
+      "bbox": [
+        0,
+        0,
+        93,
+        78
+      ],
+      "bbox_size": [
+        93,
+        78
+      ],
+      "scale": 1.75,
+      "base_scale": 1.75,
+      "output_size": [
+        163,
+        136
+      ],
+      "position": [
+        14,
+        62
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "running-left",
+      "frame": 0,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-left\\00.png",
+      "source_size": [
+        98,
+        76
+      ],
+      "bbox": [
+        0,
+        0,
+        98,
+        76
+      ],
+      "bbox_size": [
+        98,
+        76
+      ],
+      "scale": 1.75,
+      "base_scale": 1.75,
+      "output_size": [
+        172,
+        133
+      ],
+      "position": [
+        10,
+        65
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "running-left",
+      "frame": 1,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-left\\01.png",
+      "source_size": [
+        93,
+        78
+      ],
+      "bbox": [
+        0,
+        0,
+        93,
+        78
+      ],
+      "bbox_size": [
+        93,
+        78
+      ],
+      "scale": 1.75,
+      "base_scale": 1.75,
+      "output_size": [
+        163,
+        136
+      ],
+      "position": [
+        14,
+        62
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "running-left",
+      "frame": 2,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-left\\02.png",
+      "source_size": [
+        94,
+        74
+      ],
+      "bbox": [
+        0,
+        0,
+        94,
+        74
+      ],
+      "bbox_size": [
+        94,
+        74
+      ],
+      "scale": 1.75,
+      "base_scale": 1.75,
+      "output_size": [
+        164,
+        130
+      ],
+      "position": [
+        14,
+        68
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "running-left",
+      "frame": 3,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-left\\03.png",
+      "source_size": [
+        96,
+        74
+      ],
+      "bbox": [
+        0,
+        0,
+        96,
+        74
+      ],
+      "bbox_size": [
+        96,
+        74
+      ],
+      "scale": 1.75,
+      "base_scale": 1.75,
+      "output_size": [
+        168,
+        130
+      ],
+      "position": [
+        12,
+        68
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "running-left",
+      "frame": 4,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-left\\04.png",
+      "source_size": [
+        98,
+        74
+      ],
+      "bbox": [
+        0,
+        0,
+        98,
+        74
+      ],
+      "bbox_size": [
+        98,
+        74
+      ],
+      "scale": 1.75,
+      "base_scale": 1.75,
+      "output_size": [
+        172,
+        130
+      ],
+      "position": [
+        10,
+        68
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "running-left",
+      "frame": 5,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-left\\05.png",
+      "source_size": [
+        96,
+        74
+      ],
+      "bbox": [
+        0,
+        0,
+        96,
+        74
+      ],
+      "bbox_size": [
+        96,
+        74
+      ],
+      "scale": 1.75,
+      "base_scale": 1.75,
+      "output_size": [
+        168,
+        130
+      ],
+      "position": [
+        12,
+        68
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "running-left",
+      "frame": 6,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-left\\06.png",
+      "source_size": [
+        94,
+        74
+      ],
+      "bbox": [
+        0,
+        0,
+        94,
+        74
+      ],
+      "bbox_size": [
+        94,
+        74
+      ],
+      "scale": 1.75,
+      "base_scale": 1.75,
+      "output_size": [
+        164,
+        130
+      ],
+      "position": [
+        14,
+        68
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "running-left",
+      "frame": 7,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running-left\\07.png",
+      "source_size": [
+        93,
+        78
+      ],
+      "bbox": [
+        0,
+        0,
+        93,
+        78
+      ],
+      "bbox_size": [
+        93,
+        78
+      ],
+      "scale": 1.75,
+      "base_scale": 1.75,
+      "output_size": [
+        163,
+        136
+      ],
+      "position": [
+        14,
+        62
+      ],
+      "warnings": [
+        "upscale above 1.6x"
+      ]
+    },
+    {
+      "state": "waving",
+      "frame": 0,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\waving\\00.png",
+      "source_size": [
+        79,
+        99
+      ],
+      "bbox": [
+        0,
+        0,
+        79,
+        99
+      ],
+      "bbox_size": [
+        79,
+        99
+      ],
+      "scale": 1.48,
+      "base_scale": 1.48,
+      "output_size": [
+        117,
+        147
+      ],
+      "position": [
+        38,
+        51
+      ],
+      "warnings": []
+    },
+    {
+      "state": "waving",
+      "frame": 1,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\waving\\01.png",
+      "source_size": [
+        85,
+        95
+      ],
+      "bbox": [
+        0,
+        0,
+        85,
+        95
+      ],
+      "bbox_size": [
+        85,
+        95
+      ],
+      "scale": 1.48,
+      "base_scale": 1.48,
+      "output_size": [
+        126,
+        141
+      ],
+      "position": [
+        33,
+        57
+      ],
+      "warnings": []
+    },
+    {
+      "state": "waving",
+      "frame": 2,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\waving\\02.png",
+      "source_size": [
+        89,
+        99
+      ],
+      "bbox": [
+        0,
+        0,
+        89,
+        99
+      ],
+      "bbox_size": [
+        89,
+        99
+      ],
+      "scale": 1.48,
+      "base_scale": 1.48,
+      "output_size": [
+        132,
+        147
+      ],
+      "position": [
+        30,
+        51
+      ],
+      "warnings": []
+    },
+    {
+      "state": "waving",
+      "frame": 3,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\waving\\03.png",
+      "source_size": [
+        116,
+        97
+      ],
+      "bbox": [
+        0,
+        0,
+        116,
+        97
+      ],
+      "bbox_size": [
+        116,
+        97
+      ],
+      "scale": 1.48,
+      "base_scale": 1.48,
+      "output_size": [
+        172,
+        144
+      ],
+      "position": [
+        10,
+        54
+      ],
+      "warnings": []
+    },
+    {
+      "state": "jumping",
+      "frame": 0,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\jumping\\00.png",
+      "source_size": [
+        93,
+        91
+      ],
+      "bbox": [
+        0,
+        0,
+        93,
+        91
+      ],
+      "bbox_size": [
+        93,
+        91
+      ],
+      "scale": 1.58,
+      "base_scale": 1.58,
+      "output_size": [
+        147,
+        144
+      ],
+      "position": [
+        22,
+        54
+      ],
+      "warnings": []
+    },
+    {
+      "state": "jumping",
+      "frame": 1,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\jumping\\01.png",
+      "source_size": [
+        106,
+        74
+      ],
+      "bbox": [
+        0,
+        0,
+        106,
+        74
+      ],
+      "bbox_size": [
+        106,
+        74
+      ],
+      "scale": 1.58,
+      "base_scale": 1.58,
+      "output_size": [
+        167,
+        117
+      ],
+      "position": [
+        12,
+        55
+      ],
+      "warnings": []
+    },
+    {
+      "state": "jumping",
+      "frame": 2,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\jumping\\02.png",
+      "source_size": [
+        91,
+        87
+      ],
+      "bbox": [
+        0,
+        0,
+        91,
+        87
+      ],
+      "bbox_size": [
+        91,
+        87
+      ],
+      "scale": 1.58,
+      "base_scale": 1.58,
+      "output_size": [
+        144,
+        137
+      ],
+      "position": [
+        24,
+        10
+      ],
+      "warnings": []
+    },
+    {
+      "state": "jumping",
+      "frame": 3,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\jumping\\03.png",
+      "source_size": [
+        54,
+        114
+      ],
+      "bbox": [
+        0,
+        0,
+        54,
+        114
+      ],
+      "bbox_size": [
+        54,
+        114
+      ],
+      "scale": 1.58,
+      "base_scale": 1.58,
+      "output_size": [
+        85,
+        180
+      ],
+      "position": [
+        54,
+        10
+      ],
+      "warnings": []
+    },
+    {
+      "state": "jumping",
+      "frame": 4,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\jumping\\04.png",
+      "source_size": [
+        56,
+        115
+      ],
+      "bbox": [
+        0,
+        0,
+        56,
+        115
+      ],
+      "bbox_size": [
+        56,
+        115
+      ],
+      "scale": 1.58,
+      "base_scale": 1.58,
+      "output_size": [
+        88,
+        182
+      ],
+      "position": [
+        52,
+        16
+      ],
+      "warnings": []
+    },
+    {
+      "state": "failed",
+      "frame": 0,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\failed\\00.png",
+      "source_size": [
+        62,
+        112
+      ],
+      "bbox": [
+        0,
+        0,
+        62,
+        112
+      ],
+      "bbox_size": [
+        62,
+        112
+      ],
+      "scale": 1.45,
+      "base_scale": 1.45,
+      "output_size": [
+        90,
+        162
+      ],
+      "position": [
+        51,
+        36
+      ],
+      "warnings": []
+    },
+    {
+      "state": "failed",
+      "frame": 1,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\failed\\01.png",
+      "source_size": [
+        79,
+        106
+      ],
+      "bbox": [
+        0,
+        0,
+        79,
+        106
+      ],
+      "bbox_size": [
+        79,
+        106
+      ],
+      "scale": 1.45,
+      "base_scale": 1.45,
+      "output_size": [
+        115,
+        154
+      ],
+      "position": [
+        38,
+        44
+      ],
+      "warnings": []
+    },
+    {
+      "state": "failed",
+      "frame": 2,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\failed\\02.png",
+      "source_size": [
+        86,
+        84
+      ],
+      "bbox": [
+        0,
+        0,
+        86,
+        84
+      ],
+      "bbox_size": [
+        86,
+        84
+      ],
+      "scale": 1.45,
+      "base_scale": 1.45,
+      "output_size": [
+        125,
+        122
+      ],
+      "position": [
+        34,
+        76
+      ],
+      "warnings": []
+    },
+    {
+      "state": "failed",
+      "frame": 3,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\failed\\03.png",
+      "source_size": [
+        90,
+        74
+      ],
+      "bbox": [
+        0,
+        0,
+        90,
+        74
+      ],
+      "bbox_size": [
+        90,
+        74
+      ],
+      "scale": 1.45,
+      "base_scale": 1.45,
+      "output_size": [
+        130,
+        107
+      ],
+      "position": [
+        31,
+        91
+      ],
+      "warnings": []
+    },
+    {
+      "state": "failed",
+      "frame": 4,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\failed\\04.png",
+      "source_size": [
+        86,
+        84
+      ],
+      "bbox": [
+        0,
+        0,
+        86,
+        84
+      ],
+      "bbox_size": [
+        86,
+        84
+      ],
+      "scale": 1.45,
+      "base_scale": 1.45,
+      "output_size": [
+        125,
+        122
+      ],
+      "position": [
+        34,
+        76
+      ],
+      "warnings": []
+    },
+    {
+      "state": "failed",
+      "frame": 5,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\failed\\05.png",
+      "source_size": [
+        79,
+        106
+      ],
+      "bbox": [
+        0,
+        0,
+        79,
+        106
+      ],
+      "bbox_size": [
+        79,
+        106
+      ],
+      "scale": 1.45,
+      "base_scale": 1.45,
+      "output_size": [
+        115,
+        154
+      ],
+      "position": [
+        38,
+        44
+      ],
+      "warnings": []
+    },
+    {
+      "state": "failed",
+      "frame": 6,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\failed\\06.png",
+      "source_size": [
+        55,
+        117
+      ],
+      "bbox": [
+        0,
+        0,
+        55,
+        117
+      ],
+      "bbox_size": [
+        55,
+        117
+      ],
+      "scale": 1.45,
+      "base_scale": 1.45,
+      "output_size": [
+        80,
+        170
+      ],
+      "position": [
+        56,
+        28
+      ],
+      "warnings": []
+    },
+    {
+      "state": "failed",
+      "frame": 7,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\failed\\07.png",
+      "source_size": [
+        58,
+        116
+      ],
+      "bbox": [
+        0,
+        0,
+        58,
+        116
+      ],
+      "bbox_size": [
+        58,
+        116
+      ],
+      "scale": 1.45,
+      "base_scale": 1.45,
+      "output_size": [
+        84,
+        168
+      ],
+      "position": [
+        54,
+        30
+      ],
+      "warnings": []
+    },
+    {
+      "state": "waiting",
+      "frame": 0,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\waiting\\00.png",
+      "source_size": [
+        103,
+        113
+      ],
+      "bbox": [
+        0,
+        0,
+        103,
+        113
+      ],
+      "bbox_size": [
+        103,
+        113
+      ],
+      "scale": 0.8269,
+      "base_scale": 0.8269,
+      "output_size": [
+        85,
+        93
+      ],
+      "position": [
+        54,
+        105
+      ],
+      "warnings": []
+    },
+    {
+      "state": "waiting",
+      "frame": 1,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\waiting\\01.png",
+      "source_size": [
+        189,
+        115
+      ],
+      "bbox": [
+        0,
+        0,
+        189,
+        115
+      ],
+      "bbox_size": [
+        189,
+        115
+      ],
+      "scale": 0.8269,
+      "base_scale": 0.8269,
+      "output_size": [
+        156,
+        95
+      ],
+      "position": [
+        18,
+        103
+      ],
+      "warnings": []
+    },
+    {
+      "state": "waiting",
+      "frame": 2,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\waiting\\02.png",
+      "source_size": [
+        243,
+        166
+      ],
+      "bbox": [
+        0,
+        0,
+        243,
+        166
+      ],
+      "bbox_size": [
+        243,
+        166
+      ],
+      "scale": 0.7078,
+      "base_scale": 0.8269,
+      "output_size": [
+        172,
+        117
+      ],
+      "position": [
+        10,
+        81
+      ],
+      "warnings": [
+        "scale reduced to fit large pose"
+      ]
+    },
+    {
+      "state": "waiting",
+      "frame": 3,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\waiting\\03.png",
+      "source_size": [
+        268,
+        184
+      ],
+      "bbox": [
+        0,
+        0,
+        268,
+        184
+      ],
+      "bbox_size": [
+        268,
+        184
+      ],
+      "scale": 0.6418,
+      "base_scale": 0.8269,
+      "output_size": [
+        172,
+        118
+      ],
+      "position": [
+        10,
+        80
+      ],
+      "warnings": [
+        "scale reduced to fit large pose"
+      ]
+    },
+    {
+      "state": "waiting",
+      "frame": 4,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\waiting\\04.png",
+      "source_size": [
+        227,
+        142
+      ],
+      "bbox": [
+        0,
+        0,
+        227,
+        142
+      ],
+      "bbox_size": [
+        227,
+        142
+      ],
+      "scale": 0.7577,
+      "base_scale": 0.8269,
+      "output_size": [
+        172,
+        108
+      ],
+      "position": [
+        10,
+        90
+      ],
+      "warnings": [
+        "scale reduced to fit large pose"
+      ]
+    },
+    {
+      "state": "waiting",
+      "frame": 5,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\waiting\\05.png",
+      "source_size": [
+        139,
+        117
+      ],
+      "bbox": [
+        0,
+        0,
+        139,
+        117
+      ],
+      "bbox_size": [
+        139,
+        117
+      ],
+      "scale": 0.8269,
+      "base_scale": 0.8269,
+      "output_size": [
+        115,
+        97
+      ],
+      "position": [
+        38,
+        101
+      ],
+      "warnings": []
+    },
+    {
+      "state": "running",
+      "frame": 0,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running\\00.png",
+      "source_size": [
+        93,
+        81
+      ],
+      "bbox": [
+        0,
+        0,
+        93,
+        81
+      ],
+      "bbox_size": [
+        93,
+        81
+      ],
+      "scale": 1.2113,
+      "base_scale": 1.2113,
+      "output_size": [
+        113,
+        98
+      ],
+      "position": [
+        40,
+        100
+      ],
+      "warnings": []
+    },
+    {
+      "state": "running",
+      "frame": 1,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running\\01.png",
+      "source_size": [
+        90,
+        89
+      ],
+      "bbox": [
+        0,
+        0,
+        90,
+        89
+      ],
+      "bbox_size": [
+        90,
+        89
+      ],
+      "scale": 1.2113,
+      "base_scale": 1.2113,
+      "output_size": [
+        109,
+        108
+      ],
+      "position": [
+        42,
+        90
+      ],
+      "warnings": []
+    },
+    {
+      "state": "running",
+      "frame": 2,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running\\02.png",
+      "source_size": [
+        135,
+        101
+      ],
+      "bbox": [
+        0,
+        0,
+        135,
+        101
+      ],
+      "bbox_size": [
+        135,
+        101
+      ],
+      "scale": 1.2113,
+      "base_scale": 1.2113,
+      "output_size": [
+        164,
+        122
+      ],
+      "position": [
+        14,
+        76
+      ],
+      "warnings": []
+    },
+    {
+      "state": "running",
+      "frame": 3,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running\\03.png",
+      "source_size": [
+        142,
+        71
+      ],
+      "bbox": [
+        0,
+        0,
+        142,
+        71
+      ],
+      "bbox_size": [
+        142,
+        71
+      ],
+      "scale": 1.2113,
+      "base_scale": 1.2113,
+      "output_size": [
+        172,
+        86
+      ],
+      "position": [
+        10,
+        112
+      ],
+      "warnings": []
+    },
+    {
+      "state": "running",
+      "frame": 4,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running\\04.png",
+      "source_size": [
+        126,
+        78
+      ],
+      "bbox": [
+        0,
+        0,
+        126,
+        78
+      ],
+      "bbox_size": [
+        126,
+        78
+      ],
+      "scale": 1.2113,
+      "base_scale": 1.2113,
+      "output_size": [
+        153,
+        94
+      ],
+      "position": [
+        20,
+        104
+      ],
+      "warnings": []
+    },
+    {
+      "state": "running",
+      "frame": 5,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\running\\05.png",
+      "source_size": [
+        113,
+        77
+      ],
+      "bbox": [
+        0,
+        0,
+        113,
+        77
+      ],
+      "bbox_size": [
+        113,
+        77
+      ],
+      "scale": 1.2113,
+      "base_scale": 1.2113,
+      "output_size": [
+        137,
+        93
+      ],
+      "position": [
+        28,
+        105
+      ],
+      "warnings": []
+    },
+    {
+      "state": "review",
+      "frame": 0,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\review\\00.png",
+      "source_size": [
+        59,
+        117
+      ],
+      "bbox": [
+        0,
+        0,
+        59,
+        117
+      ],
+      "bbox_size": [
+        59,
+        117
+      ],
+      "scale": 1.1605,
+      "base_scale": 1.1605,
+      "output_size": [
+        68,
+        136
+      ],
+      "position": [
+        62,
+        62
+      ],
+      "warnings": []
+    },
+    {
+      "state": "review",
+      "frame": 1,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\review\\01.png",
+      "source_size": [
+        65,
+        117
+      ],
+      "bbox": [
+        0,
+        0,
+        65,
+        117
+      ],
+      "bbox_size": [
+        65,
+        117
+      ],
+      "scale": 1.1605,
+      "base_scale": 1.1605,
+      "output_size": [
+        75,
+        136
+      ],
+      "position": [
+        58,
+        62
+      ],
+      "warnings": []
+    },
+    {
+      "state": "review",
+      "frame": 2,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\review\\02.png",
+      "source_size": [
+        74,
+        131
+      ],
+      "bbox": [
+        0,
+        0,
+        74,
+        131
+      ],
+      "bbox_size": [
+        74,
+        131
+      ],
+      "scale": 1.1605,
+      "base_scale": 1.1605,
+      "output_size": [
+        86,
+        152
+      ],
+      "position": [
+        53,
+        46
+      ],
+      "warnings": []
+    },
+    {
+      "state": "review",
+      "frame": 3,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\review\\03.png",
+      "source_size": [
+        79,
+        158
+      ],
+      "bbox": [
+        0,
+        0,
+        79,
+        158
+      ],
+      "bbox_size": [
+        79,
+        158
+      ],
+      "scale": 1.1605,
+      "base_scale": 1.1605,
+      "output_size": [
+        92,
+        183
+      ],
+      "position": [
+        50,
+        15
+      ],
+      "warnings": []
+    },
+    {
+      "state": "review",
+      "frame": 4,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\review\\04.png",
+      "source_size": [
+        79,
+        162
+      ],
+      "bbox": [
+        0,
+        0,
+        79,
+        162
+      ],
+      "bbox_size": [
+        79,
+        162
+      ],
+      "scale": 1.1605,
+      "base_scale": 1.1605,
+      "output_size": [
+        92,
+        188
+      ],
+      "position": [
+        50,
+        10
+      ],
+      "warnings": []
+    },
+    {
+      "state": "review",
+      "frame": 5,
+      "source": "C:\\Users\\Yuri\\Documents\\tmp\\review\\05.png",
+      "source_size": [
+        65,
+        117
+      ],
+      "bbox": [
+        0,
+        0,
+        65,
+        117
+      ],
+      "bbox_size": [
+        65,
+        117
+      ],
+      "scale": 1.1605,
+      "base_scale": 1.1605,
+      "output_size": [
+        75,
+        136
+      ],
+      "position": [
+        58,
+        62
+      ],
+      "warnings": []
+    }
+  ],
+  "validation_errors": []
+}
